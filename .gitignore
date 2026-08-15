@@ -51,8 +51,15 @@ lerna-debug.log*
 coverage
 .nyc_output
 
+# Python & Storage
+storage/
+__pycache__/
+*.pyc
+.pytest_cache/
+
 # Misc
 *.tgz
 .cache
 tmp
 temp
+.slim/deepwork/

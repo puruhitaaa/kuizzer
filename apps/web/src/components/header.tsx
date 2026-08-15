@@ -60,46 +60,17 @@ export default function Header({
               </span>
             )}
 
-            {/* Aspect Ratio Badge / Toggle */}
-            <Tooltip>
-              <TooltipTrigger
-                render={
-                  <button
-                    type="button"
-                    onClick={() => onToggleAspectRatio?.(nextRatio)}
-                    className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-muted/60 hover:bg-muted text-foreground border border-border/50 transition-colors cursor-pointer"
-                    aria-label={`Current aspect ratio is ${aspectRatio}. Click to switch to ${nextRatio}.`}
-                  />
-                }
-              >
-                {aspectRatio === "9:16" ? (
-                  <>
-                    <Smartphone className="size-3.5 text-primary" />
-                    <span>9:16 Shorts / Reels</span>
-                  </>
-                ) : (
-                  <>
-                    <Monitor className="size-3.5 text-primary" />
-                    <span>16:9 Landscape</span>
-                  </>
-                )}
-              </TooltipTrigger>
-              <TooltipContent side="bottom">
-                <span>Switch format to {nextRatio === "9:16" ? "9:16 Vertical" : "16:9 Landscape"}</span>
-              </TooltipContent>
-            </Tooltip>
-
             {/* Live Studio Status */}
-            <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground font-medium pl-1">
+            <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-medium bg-muted/30 px-2.5 py-1 rounded-md border border-border/40">
               {isRendering ? (
                 <>
                   <span className="size-2 rounded-full bg-amber-500 animate-pulse" />
-                  <span className="text-amber-500">Rendering...</span>
+                  <span className="text-amber-500 font-semibold">Rendering Active...</span>
                 </>
               ) : (
                 <>
-                  <span className="size-1.5 rounded-full bg-emerald-500/80" />
-                  <span>Ready</span>
+                  <span className="size-1.5 rounded-full bg-emerald-500" />
+                  <span>Studio Ready</span>
                 </>
               )}
             </div>
@@ -115,8 +86,8 @@ export default function Header({
                     variant="outline"
                     size="sm"
                     onClick={onOpenLibrary}
-                    aria-label="Open Saved Videos Library"
-                    className="h-8 gap-1.5 text-xs rounded-lg border-border/60 hover:bg-muted font-medium"
+                    aria-label="Open Saved Videos Library (Ctrl+L or Cmd+L)"
+                    className="h-8 gap-1.5 text-xs rounded-lg border-border/60 hover:bg-muted font-medium cursor-pointer"
                   />
                 }
               >
@@ -124,7 +95,7 @@ export default function Header({
                 <span className="hidden sm:inline">Library</span>
               </TooltipTrigger>
               <TooltipContent side="bottom">
-                <span>Open saved video library (<kbd className="font-mono text-[10px]">⌘L</kbd>)</span>
+                <span>Open saved video library (<kbd className="font-mono text-[10px]">⌘L</kbd> / <kbd className="font-mono text-[10px]">Ctrl+L</kbd>)</span>
               </TooltipContent>
             </Tooltip>
 
@@ -135,8 +106,8 @@ export default function Header({
                   <Button
                     size="sm"
                     onClick={onOpenExport}
-                    aria-label="Export Video as MP4"
-                    className="h-8 gap-1.5 text-xs font-semibold rounded-lg shadow-sm"
+                    aria-label="Export Video as MP4 (Ctrl+E or Cmd+E)"
+                    className="h-8 gap-1.5 text-xs font-semibold rounded-lg shadow-sm cursor-pointer"
                   />
                 }
               >
@@ -144,7 +115,7 @@ export default function Header({
                 <span>Export MP4</span>
               </TooltipTrigger>
               <TooltipContent side="bottom">
-                <span>Export current quiz video (<kbd className="font-mono text-[10px]">⌘E</kbd>)</span>
+                <span>Export current quiz video (<kbd className="font-mono text-[10px]">⌘E</kbd> / <kbd className="font-mono text-[10px]">Ctrl+E</kbd>)</span>
               </TooltipContent>
             </Tooltip>
           </div>
@@ -153,3 +124,4 @@ export default function Header({
     </TooltipProvider>
   )
 }
+

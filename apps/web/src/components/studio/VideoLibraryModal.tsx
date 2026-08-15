@@ -1,4 +1,4 @@
-import React from "react"
+import React, { useState } from "react"
 import { Button } from "@kuizzer/ui/components/button"
 import { Badge } from "@kuizzer/ui/components/badge"
 import {
@@ -7,6 +7,7 @@ import {
   Trash2,
   Play,
   X,
+  AlertTriangle,
 } from "lucide-react"
 import type { SavedVideoItem } from "../../types/api"
 
@@ -23,11 +24,18 @@ export const VideoLibraryModal: React.FC<VideoLibraryModalProps> = ({
   videos,
   onDeleteVideo,
 }) => {
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null)
+
   if (!isOpen) return null
+
+  const handleConfirmDelete = (id: string) => {
+    onDeleteVideo(id)
+    setConfirmDeleteId(null)
+  }
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md p-4 animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl rounded-2xl border border-border/60 bg-card p-6 shadow-2xl space-y-4 max-h-[85vh] flex flex-col">
+      <div className="relative w-full max-w-2xl rounded-2xl border border-border/60 bg-card p-5 sm:p-6 shadow-2xl space-y-4 max-h-[85vh] flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-border/40 pb-3">
           <div className="flex items-center gap-2">
@@ -42,7 +50,8 @@ export const VideoLibraryModal: React.FC<VideoLibraryModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"
+            aria-label="Close Library Modal"
+            className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
           >
             <X className="size-4" />
           </button>
@@ -85,22 +94,47 @@ export const VideoLibraryModal: React.FC<VideoLibraryModalProps> = ({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5">
-                  <a
-                    href={vid.videoUrl}
-                    download
-                    className="inline-flex h-8 items-center gap-1 rounded-lg bg-emerald-600 px-3 text-xs font-semibold text-white hover:bg-emerald-500 transition-colors shadow-xs"
-                  >
-                    <Download className="size-3.5" /> Download
-                  </a>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => onDeleteVideo(vid.id)}
-                    className="h-8 text-xs text-destructive hover:bg-destructive/10"
-                  >
-                    <Trash2 className="size-3.5" />
-                  </Button>
+                <div className="flex items-center gap-2">
+                  {confirmDeleteId === vid.id ? (
+                    <div className="flex items-center gap-1.5 bg-destructive/10 border border-destructive/30 px-2 py-1 rounded-lg">
+                      <AlertTriangle className="size-3.5 text-destructive" />
+                      <span className="text-[11px] text-destructive font-semibold">Delete?</span>
+                      <button
+                        type="button"
+                        onClick={() => handleConfirmDelete(vid.id)}
+                        className="text-[11px] font-bold text-destructive hover:underline px-1 cursor-pointer"
+                      >
+                        Yes
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmDeleteId(null)}
+                        className="text-[11px] text-muted-foreground hover:text-foreground px-1 cursor-pointer"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  ) : (
+                    <>
+                      <a
+                        href={vid.videoUrl}
+                        download
+                        className="inline-flex h-8 items-center gap-1 rounded-lg bg-emerald-600 px-3 text-xs font-semibold text-white hover:bg-emerald-500 transition-colors shadow-xs cursor-pointer"
+                      >
+                        <Download className="size-3.5" /> Download
+                      </a>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setConfirmDeleteId(vid.id)}
+                        title="Delete video"
+                        aria-label={`Delete video ${vid.title}`}
+                        className="h-8 text-xs text-destructive hover:bg-destructive/10 cursor-pointer"
+                      >
+                        <Trash2 className="size-3.5" />
+                      </Button>
+                    </>
+                  )}
                 </div>
               </div>
             ))
@@ -109,7 +143,7 @@ export const VideoLibraryModal: React.FC<VideoLibraryModalProps> = ({
 
         {/* Footer */}
         <div className="flex justify-end pt-2 border-t border-border/30">
-          <Button variant="outline" onClick={onClose} className="rounded-xl">
+          <Button variant="outline" onClick={onClose} className="rounded-xl cursor-pointer">
             Close
           </Button>
         </div>
@@ -117,3 +151,4 @@ export const VideoLibraryModal: React.FC<VideoLibraryModalProps> = ({
     </div>
   )
 }
+

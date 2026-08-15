@@ -51,6 +51,45 @@ export interface AudioTrackConfig {
   duckVolume?: number
 }
 
+export const VIDEO_THEME = {
+  colors: {
+    bgDark: "#070a12",
+    bgSurface: "rgba(15, 23, 42, 0.88)",
+    bgSurfaceHover: "rgba(30, 41, 59, 0.95)",
+    borderSubtle: "rgba(255, 255, 255, 0.14)",
+    borderHighlight: "rgba(255, 255, 255, 0.35)",
+    primary: "#6366f1",
+    primaryGradient: "linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)",
+    accentAmber: "#f59e0b",
+    amberGradient: "linear-gradient(135deg, #f59e0b 0%, #d97706 100%)",
+    accentRose: "#f43f5e",
+    roseGradient: "linear-gradient(135deg, #f43f5e 0%, #e11d48 100%)",
+    accentCyan: "#06b6d4",
+    cyanGradient: "linear-gradient(135deg, #06b6d4 0%, #0284c7 100%)",
+    success: "#10b981",
+    successGradient: "linear-gradient(135deg, #10b981 0%, #059669 100%)",
+    textPrimary: "#ffffff",
+    textSecondary: "#cbd5e1",
+    textMuted: "#94a3b8",
+  },
+  safeZones: {
+    vertical: {
+      top: 180, // TikTok/Reels top system UI safe margin
+      bottom: 280, // Caption, sound marquee, bottom controls safe margin
+      horizontal: 56, // Right engagement rail & edge safe margin
+    },
+    landscape: {
+      top: 48,
+      bottom: 48,
+      horizontal: 72,
+    },
+  },
+  typography: {
+    fontFamily:
+      "'Montserrat', 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+  },
+} as const
+
 export interface VideoProps {
   id: string
   title: string

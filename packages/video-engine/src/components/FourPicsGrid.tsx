@@ -1,6 +1,6 @@
 import React from "react"
 import { Img, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion"
-import type { ClueItemProps } from "../types"
+import { VIDEO_THEME, type ClueItemProps } from "../types"
 
 interface FourPicsGridProps {
   clues: ClueItemProps[]
@@ -24,13 +24,14 @@ export const FourPicsGrid: React.FC<FourPicsGridProps> = ({
         display: "grid",
         gridTemplateColumns: "repeat(2, 1fr)",
         gridTemplateRows: "repeat(2, 1fr)",
-        gap: isVertical ? 20 : 24,
+        gap: isVertical ? 24 : 24,
         width: "100%",
-        maxWidth: isVertical ? 800 : 900,
-        height: isVertical ? 750 : 540,
-        padding: isVertical ? "16px 32px" : "16px 48px",
+        maxWidth: isVertical ? 860 : 960,
+        height: isVertical ? 780 : 540,
+        padding: "8px 0",
         margin: "auto",
         zIndex: 20,
+        boxSizing: "border-box",
       }}
     >
       {displayClues.map((clue, index) => {
@@ -42,15 +43,15 @@ export const FourPicsGrid: React.FC<FourPicsGridProps> = ({
             <div
               key={clue.id || index}
               style={{
-                borderRadius: 20,
-                background: "rgba(255, 255, 255, 0.05)",
-                border: "2px dashed rgba(255, 255, 255, 0.15)",
+                borderRadius: 24,
+                background: "rgba(255, 255, 255, 0.04)",
+                border: "2px dashed rgba(255, 255, 255, 0.2)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
               }}
             >
-              <span style={{ color: "rgba(255, 255, 255, 0.3)", fontSize: 24, fontWeight: 800 }}>
+              <span style={{ color: "rgba(255, 255, 255, 0.35)", fontSize: 36, fontWeight: 900 }}>
                 ?
               </span>
             </div>
@@ -74,11 +75,11 @@ export const FourPicsGrid: React.FC<FourPicsGridProps> = ({
               opacity,
               transform: `scale(${scale})`,
               position: "relative",
-              borderRadius: 20,
+              borderRadius: 24,
               overflow: "hidden",
-              border: "3px solid rgba(255, 255, 255, 0.25)",
-              boxShadow: "0 16px 32px rgba(0, 0, 0, 0.5)",
-              background: "#0f172a",
+              border: `3px solid ${VIDEO_THEME.colors.borderHighlight}`,
+              boxShadow: "0 18px 36px rgba(0, 0, 0, 0.6)",
+              background: VIDEO_THEME.colors.bgDark,
             }}
           >
             <Img
@@ -93,19 +94,20 @@ export const FourPicsGrid: React.FC<FourPicsGridProps> = ({
             <div
               style={{
                 position: "absolute",
-                top: 10,
-                left: 10,
-                background: "linear-gradient(135deg, #f59e0b 0%, #ef4444 100%)",
+                top: 12,
+                left: 12,
+                background: VIDEO_THEME.colors.amberGradient,
                 color: "#ffffff",
-                fontSize: 16,
+                fontSize: 18,
                 fontWeight: 900,
-                width: 34,
-                height: 34,
+                width: 38,
+                height: 38,
                 borderRadius: "50%",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 boxShadow: "0 4px 12px rgba(0,0,0,0.6)",
+                border: "2px solid rgba(255,255,255,0.4)",
               }}
             >
               {index + 1}
@@ -119,12 +121,13 @@ export const FourPicsGrid: React.FC<FourPicsGridProps> = ({
                   bottom: 0,
                   left: 0,
                   right: 0,
-                  background: "linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 100%)",
-                  padding: "16px 12px 8px",
+                  background: "linear-gradient(0deg, rgba(7, 10, 18, 0.95) 0%, rgba(7, 10, 18, 0.4) 80%, transparent 100%)",
+                  padding: isVertical ? "20px 14px 12px" : "16px 12px 8px",
                   color: "#ffffff",
-                  fontSize: isVertical ? 18 : 16,
-                  fontWeight: 700,
+                  fontSize: isVertical ? 22 : 18,
+                  fontWeight: 800,
                   textAlign: "center",
+                  textShadow: "0 2px 8px rgba(0,0,0,0.8)",
                 }}
               >
                 {clue.text}
@@ -136,3 +139,4 @@ export const FourPicsGrid: React.FC<FourPicsGridProps> = ({
     </div>
   )
 }
+

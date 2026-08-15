@@ -1,6 +1,6 @@
 import React from "react"
 import { Img, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion"
-import type { ClueItemProps } from "../types"
+import { VIDEO_THEME, type ClueItemProps } from "../types"
 
 interface SequentialCluesProps {
   clues: ClueItemProps[]
@@ -15,6 +15,15 @@ export const SequentialClues: React.FC<SequentialCluesProps> = ({
   const { fps } = useVideoConfig()
   const isVertical = aspectRatio === "9:16"
 
+  // Find index of most recently unveiled clue for spotlighting
+  let activeIndex = -1
+  for (let i = 0; i < clues.length; i++) {
+    const clue = clues[i]
+    if (clue && frame >= clue.appearFrameOffset) {
+      activeIndex = i
+    }
+  }
+
   return (
     <div
       style={{
@@ -22,11 +31,10 @@ export const SequentialClues: React.FC<SequentialCluesProps> = ({
         flexDirection: isVertical ? "column" : "row",
         justifyContent: "center",
         alignItems: "center",
-        gap: isVertical ? 24 : 32,
+        gap: isVertical ? 24 : 28,
         width: "100%",
         maxWidth: isVertical ? 960 : 1600,
-        padding: isVertical ? "16px 32px" : "16px 48px",
-        flex: 1,
+        padding: isVertical ? "8px 0" : "16px 0",
       }}
     >
       {clues.map((clue, index) => {
@@ -37,7 +45,7 @@ export const SequentialClues: React.FC<SequentialCluesProps> = ({
           return null
         }
 
-        const scale = spring({
+        const enterScale = spring({
           frame: clueFrame,
           fps,
           config: { damping: 12, mass: 0.5, stiffness: 140 },
@@ -47,37 +55,55 @@ export const SequentialClues: React.FC<SequentialCluesProps> = ({
           extrapolateRight: "clamp",
         })
 
+        const isActive = index === activeIndex
+        // Spotlight pulse for active clue in the first 25 frames of its arrival
+        const spotlightGlow = isActive
+          ? interpolate(clueFrame, [0, 15, 30], [0.8, 1, 0.4], {
+              extrapolateRight: "clamp",
+            })
+          : 0.2
+
+        const widthCalc = isVertical
+          ? "100%"
+          : `${Math.max(22, Math.floor(100 / Math.max(clues.length, 1)) - 3)}%`
+
         return (
           <div
             key={clue.id || index}
             style={{
               opacity,
-              transform: `scale(${scale})`,
+              transform: `scale(${enterScale * (isActive ? 1.02 : 1)})`,
               display: "flex",
               flexDirection: isVertical ? "row" : "column",
               alignItems: "center",
-              gap: isVertical ? 20 : 16,
-              background: "rgba(15, 23, 42, 0.75)",
-              backdropFilter: "blur(16px)",
-              border: "2px solid rgba(255, 255, 255, 0.15)",
-              borderRadius: 24,
-              padding: isVertical ? "16px 20px" : "20px",
-              width: isVertical ? "100%" : `${Math.floor(100 / clues.length) - 4}%`,
-              boxShadow: "0 16px 32px rgba(0, 0, 0, 0.4)",
-              transition: "all 0.3s ease",
+              gap: isVertical ? 24 : 16,
+              background: isActive
+                ? "rgba(15, 23, 42, 0.94)"
+                : "rgba(15, 23, 42, 0.78)",
+              backdropFilter: "blur(20px)",
+              border: isActive
+                ? `3px solid rgba(245, 158, 11, ${spotlightGlow + 0.4})`
+                : `2px solid ${VIDEO_THEME.colors.borderSubtle}`,
+              borderRadius: 28,
+              padding: isVertical ? "20px 24px" : "22px",
+              width: widthCalc,
+              boxShadow: isActive
+                ? `0 16px 36px rgba(0, 0, 0, 0.6), 0 0 24px rgba(245, 158, 11, ${spotlightGlow * 0.5})`
+                : "0 12px 28px rgba(0, 0, 0, 0.45)",
+              boxSizing: "border-box",
             }}
           >
             {/* Clue Image Container */}
             <div
               style={{
                 position: "relative",
-                width: isVertical ? 150 : "100%",
-                height: isVertical ? 150 : 260,
-                borderRadius: 16,
+                width: isVertical ? 170 : "100%",
+                height: isVertical ? 170 : 260,
+                borderRadius: 20,
                 overflow: "hidden",
                 flexShrink: 0,
-                boxShadow: "0 8px 20px rgba(0, 0, 0, 0.5)",
-                border: "1px solid rgba(255, 255, 255, 0.2)",
+                boxShadow: "0 8px 24px rgba(0, 0, 0, 0.6)",
+                border: `2px solid ${VIDEO_THEME.colors.borderHighlight}`,
               }}
             >
               <Img
@@ -91,19 +117,20 @@ export const SequentialClues: React.FC<SequentialCluesProps> = ({
               <div
                 style={{
                   position: "absolute",
-                  top: 8,
-                  left: 8,
-                  background: "linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%)",
+                  top: 10,
+                  left: 10,
+                  background: VIDEO_THEME.colors.amberGradient,
                   color: "#ffffff",
-                  fontSize: 14,
+                  fontSize: 18,
                   fontWeight: 900,
-                  width: 32,
-                  height: 32,
+                  width: 38,
+                  height: 38,
                   borderRadius: "50%",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  boxShadow: "0 4px 10px rgba(0,0,0,0.5)",
+                  boxShadow: "0 4px 12px rgba(0,0,0,0.6)",
+                  border: "2px solid rgba(255,255,255,0.4)",
                 }}
               >
                 #{clue.clueNumber}
@@ -122,23 +149,24 @@ export const SequentialClues: React.FC<SequentialCluesProps> = ({
             >
               <span
                 style={{
-                  color: "#94a3b8",
-                  fontSize: 14,
-                  fontWeight: 700,
+                  color: isActive ? "#fbbf24" : VIDEO_THEME.colors.textMuted,
+                  fontSize: isVertical ? 18 : 15,
+                  fontWeight: 800,
                   textTransform: "uppercase",
-                  letterSpacing: "0.05em",
-                  marginBottom: 4,
+                  letterSpacing: "0.08em",
+                  marginBottom: 6,
                 }}
               >
                 Clue {clue.clueNumber}
               </span>
               <p
                 style={{
-                  color: "#ffffff",
-                  fontSize: isVertical ? 24 : 20,
-                  fontWeight: 700,
-                  lineHeight: 1.3,
+                  color: VIDEO_THEME.colors.textPrimary,
+                  fontSize: isVertical ? 34 : 22,
+                  fontWeight: 800,
+                  lineHeight: 1.28,
                   margin: 0,
+                  textShadow: "0 2px 10px rgba(0,0,0,0.7)",
                 }}
               >
                 {clue.text}
@@ -150,3 +178,4 @@ export const SequentialClues: React.FC<SequentialCluesProps> = ({
     </div>
   )
 }
+

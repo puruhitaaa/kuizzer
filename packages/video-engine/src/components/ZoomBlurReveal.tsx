@@ -1,6 +1,6 @@
 import React from "react"
 import { Img, interpolate, useCurrentFrame } from "remotion"
-import type { ClueItemProps } from "../types"
+import { VIDEO_THEME, type ClueItemProps } from "../types"
 
 interface ZoomBlurRevealProps {
   clues: ClueItemProps[]
@@ -24,12 +24,12 @@ export const ZoomBlurReveal: React.FC<ZoomBlurRevealProps> = ({
     appearFrameOffset: 0,
   }
 
-  // Animate zoom scale from 3.5x to 1.1x across the round
+  // Animate zoom scale from 3.2x to 1.05x across the round
   const zoomScale = interpolate(frame, [0, totalRoundFrames * 0.75], [3.2, 1.05], {
     extrapolateRight: "clamp",
   })
 
-  // Animate blur from 24px down to 0px
+  // Animate blur from 20px down to 0px
   const blurAmount = interpolate(frame, [0, totalRoundFrames * 0.75], [20, 0], {
     extrapolateRight: "clamp",
   })
@@ -42,22 +42,22 @@ export const ZoomBlurReveal: React.FC<ZoomBlurRevealProps> = ({
         alignItems: "center",
         justifyContent: "center",
         width: "100%",
-        maxWidth: isVertical ? 850 : 1100,
-        padding: isVertical ? "16px 32px" : "16px 48px",
-        flex: 1,
+        maxWidth: isVertical ? 900 : 1100,
+        padding: "8px 0",
         zIndex: 20,
+        boxSizing: "border-box",
       }}
     >
       <div
         style={{
           position: "relative",
-          width: isVertical ? "100%" : 720,
-          height: isVertical ? 650 : 420,
-          borderRadius: 28,
+          width: isVertical ? "100%" : 760,
+          height: isVertical ? 680 : 440,
+          borderRadius: 32,
           overflow: "hidden",
-          border: "4px solid rgba(255, 255, 255, 0.25)",
-          boxShadow: "0 24px 48px rgba(0,0,0,0.6)",
-          background: "#0b0f19",
+          border: `3px solid ${VIDEO_THEME.colors.borderHighlight}`,
+          boxShadow: "0 24px 52px rgba(0,0,0,0.7)",
+          background: VIDEO_THEME.colors.bgDark,
         }}
       >
         <Img
@@ -68,7 +68,6 @@ export const ZoomBlurReveal: React.FC<ZoomBlurRevealProps> = ({
             objectFit: "cover",
             transform: `scale(${zoomScale})`,
             filter: `blur(${blurAmount}px)`,
-            transition: "filter 0.1s linear",
           }}
         />
 
@@ -79,33 +78,37 @@ export const ZoomBlurReveal: React.FC<ZoomBlurRevealProps> = ({
             bottom: 0,
             left: 0,
             right: 0,
-            background: "linear-gradient(0deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.6) 70%, transparent 100%)",
-            padding: "24px 20px 16px",
+            background: "linear-gradient(0deg, rgba(7, 10, 18, 0.96) 0%, rgba(7, 10, 18, 0.6) 70%, transparent 100%)",
+            padding: isVertical ? "28px 24px 20px" : "20px 24px 16px",
             textAlign: "center",
           }}
         >
           <span
             style={{
               display: "inline-block",
-              background: "linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%)",
+              background: VIDEO_THEME.colors.cyanGradient,
               color: "#ffffff",
-              fontSize: 14,
-              fontWeight: 800,
+              fontSize: isVertical ? 18 : 15,
+              fontWeight: 900,
               textTransform: "uppercase",
               letterSpacing: "0.08em",
-              padding: "4px 16px",
+              padding: isVertical ? "6px 20px" : "4px 16px",
               borderRadius: 9999,
-              marginBottom: 8,
+              marginBottom: 10,
+              boxShadow: "0 4px 14px rgba(6, 182, 212, 0.4)",
+              border: "1px solid rgba(255,255,255,0.3)",
             }}
           >
-            Zoom-Out Mystery
+            🔍 Mystery Zoom Reveal
           </span>
           <p
             style={{
-              color: "#ffffff",
-              fontSize: isVertical ? 24 : 20,
-              fontWeight: 700,
+              color: VIDEO_THEME.colors.textPrimary,
+              fontSize: isVertical ? 32 : 22,
+              fontWeight: 800,
+              lineHeight: 1.25,
               margin: 0,
+              textShadow: "0 2px 10px rgba(0,0,0,0.8)",
             }}
           >
             {mainClue.text || "Watch the image unblur and zoom out!"}
@@ -115,3 +118,4 @@ export const ZoomBlurReveal: React.FC<ZoomBlurRevealProps> = ({
     </div>
   )
 }
+

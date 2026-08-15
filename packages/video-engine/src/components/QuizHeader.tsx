@@ -1,5 +1,6 @@
 import React from "react"
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion"
+import { VIDEO_THEME } from "../types"
 
 interface QuizHeaderProps {
   roundNumber: number
@@ -25,7 +26,7 @@ export const QuizHeader: React.FC<QuizHeaderProps> = ({
     config: { damping: 14, mass: 0.6, stiffness: 120 },
   })
 
-  const enterOpacity = interpolate(frame, [0, 15], [0, 1], {
+  const enterOpacity = interpolate(frame, [0, 12], [0, 1], {
     extrapolateRight: "clamp",
   })
 
@@ -41,42 +42,44 @@ export const QuizHeader: React.FC<QuizHeaderProps> = ({
         alignItems: "center",
         textAlign: "center",
         width: "100%",
-        padding: isVertical ? "40px 32px 16px" : "32px 64px 16px",
+        padding: isVertical ? "0 16px 24px" : "0 32px 16px",
         zIndex: 20,
       }}
     >
+      {/* Category and Round Badges */}
       <div
         style={{
           display: "inline-flex",
           alignItems: "center",
-          gap: 12,
-          marginBottom: 14,
+          gap: 16,
+          marginBottom: isVertical ? 20 : 14,
         }}
       >
         <span
           style={{
-            background: "linear-gradient(135deg, #6366f1 0%, #a855f7 100%)",
+            background: VIDEO_THEME.colors.primaryGradient,
             color: "#ffffff",
-            fontWeight: 800,
-            fontSize: isVertical ? 22 : 18,
+            fontWeight: 900,
+            fontSize: isVertical ? 24 : 18,
             textTransform: "uppercase",
-            letterSpacing: "0.08em",
-            padding: isVertical ? "8px 20px" : "6px 16px",
+            letterSpacing: "0.06em",
+            padding: isVertical ? "10px 24px" : "6px 18px",
             borderRadius: 9999,
-            boxShadow: "0 8px 24px rgba(99, 102, 241, 0.4)",
+            boxShadow: "0 8px 24px rgba(99, 102, 241, 0.45)",
+            border: `1px solid ${VIDEO_THEME.colors.borderHighlight}`,
           }}
         >
           {categoryBadge}
         </span>
         <span
           style={{
-            background: "rgba(255, 255, 255, 0.15)",
-            backdropFilter: "blur(12px)",
-            border: "1px solid rgba(255, 255, 255, 0.2)",
+            background: "rgba(255, 255, 255, 0.12)",
+            backdropFilter: "blur(16px)",
+            border: `1px solid ${VIDEO_THEME.colors.borderSubtle}`,
             color: "#ffffff",
-            fontWeight: 700,
-            fontSize: isVertical ? 20 : 16,
-            padding: isVertical ? "8px 18px" : "6px 14px",
+            fontWeight: 800,
+            fontSize: isVertical ? 22 : 16,
+            padding: isVertical ? "10px 20px" : "6px 16px",
             borderRadius: 9999,
           }}
         >
@@ -84,15 +87,17 @@ export const QuizHeader: React.FC<QuizHeaderProps> = ({
         </span>
       </div>
 
+      {/* Main Question / Hook Headline */}
       <h1
         style={{
-          color: "#ffffff",
-          fontSize: isVertical ? 38 : 34,
+          color: VIDEO_THEME.colors.textPrimary,
+          fontSize: isVertical ? 58 : 42,
           fontWeight: 900,
-          lineHeight: 1.25,
-          textShadow: "0 4px 20px rgba(0,0,0,0.6)",
+          lineHeight: 1.18,
+          letterSpacing: "-0.02em",
+          textShadow: "0 6px 28px rgba(0,0,0,0.85), 0 2px 8px rgba(0,0,0,0.9)",
           margin: 0,
-          maxWidth: isVertical ? "90%" : "80%",
+          maxWidth: isVertical ? "96%" : "84%",
         }}
       >
         {questionText}
@@ -100,3 +105,4 @@ export const QuizHeader: React.FC<QuizHeaderProps> = ({
     </div>
   )
 }
+

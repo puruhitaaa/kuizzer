@@ -33,3 +33,4 @@ export const QuizComposition: React.FC<VideoProps> = ({
     </div>
   )
 }
+

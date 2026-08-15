@@ -7,7 +7,7 @@ import { SequentialClues } from "./components/SequentialClues"
 import { FourPicsGrid } from "./components/FourPicsGrid"
 import { ZoomBlurReveal } from "./components/ZoomBlurReveal"
 import { TriviaCard } from "./components/TriviaCard"
-import type { QuizRoundProps } from "./types"
+import { VIDEO_THEME, type QuizRoundProps } from "./types"
 
 interface QuizRoundComponentProps {
   round: QuizRoundProps
@@ -19,6 +19,8 @@ export const QuizRound: React.FC<QuizRoundComponentProps> = ({
   aspectRatio,
 }) => {
   const layout = round.layoutType || "sequential-clues"
+  const isVertical = aspectRatio === "9:16"
+  const safeZone = isVertical ? VIDEO_THEME.safeZones.vertical : VIDEO_THEME.safeZones.landscape
 
   return (
     <AbsoluteFill
@@ -29,9 +31,14 @@ export const QuizRound: React.FC<QuizRoundComponentProps> = ({
         alignItems: "center",
         width: "100%",
         height: "100%",
-        background: "linear-gradient(135deg, #090d16 0%, #111827 50%, #1e1b4b 100%)",
-        color: "#ffffff",
-        fontFamily: "'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+        background: "radial-gradient(ellipse at 50% 20%, #1e1b4b 0%, #090d16 60%, #030712 100%)",
+        color: VIDEO_THEME.colors.textPrimary,
+        fontFamily: VIDEO_THEME.typography.fontFamily,
+        paddingTop: safeZone.top,
+        paddingBottom: safeZone.bottom,
+        paddingLeft: safeZone.horizontal,
+        paddingRight: safeZone.horizontal,
+        boxSizing: "border-box",
         overflow: "hidden",
       }}
     >
@@ -50,22 +57,34 @@ export const QuizRound: React.FC<QuizRoundComponentProps> = ({
       />
 
       {/* Dynamic Layout Template Switcher */}
-      {layout === "four-pics-grid" && (
-        <FourPicsGrid clues={round.clues} aspectRatio={aspectRatio} />
-      )}
-      {layout === "zoom-blur" && (
-        <ZoomBlurReveal
-          clues={round.clues}
-          aspectRatio={aspectRatio}
-          totalRoundFrames={round.durationInFrames}
-        />
-      )}
-      {layout === "trivia-card" && (
-        <TriviaCard clues={round.clues} aspectRatio={aspectRatio} />
-      )}
-      {layout === "sequential-clues" && (
-        <SequentialClues clues={round.clues} aspectRatio={aspectRatio} />
-      )}
+      <div
+        style={{
+          display: "flex",
+          flex: 1,
+          width: "100%",
+          alignItems: "center",
+          justifyContent: "center",
+          position: "relative",
+          zIndex: 10,
+        }}
+      >
+        {layout === "four-pics-grid" && (
+          <FourPicsGrid clues={round.clues} aspectRatio={aspectRatio} />
+        )}
+        {layout === "zoom-blur" && (
+          <ZoomBlurReveal
+            clues={round.clues}
+            aspectRatio={aspectRatio}
+            totalRoundFrames={round.durationInFrames}
+          />
+        )}
+        {layout === "trivia-card" && (
+          <TriviaCard clues={round.clues} aspectRatio={aspectRatio} />
+        )}
+        {layout === "sequential-clues" && (
+          <SequentialClues clues={round.clues} aspectRatio={aspectRatio} />
+        )}
+      </div>
 
       {/* Bottom Center: Countdown Timer */}
       <CountdownSuspense
@@ -78,3 +97,4 @@ export const QuizRound: React.FC<QuizRoundComponentProps> = ({
     </AbsoluteFill>
   )
 }
+

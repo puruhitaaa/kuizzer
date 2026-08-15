@@ -1,6 +1,6 @@
 import React from "react"
 import { Img, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion"
-import type { ClueItemProps } from "../types"
+import { VIDEO_THEME, type ClueItemProps } from "../types"
 
 interface TriviaCardProps {
   clues: ClueItemProps[]
@@ -25,12 +25,12 @@ export const TriviaCard: React.FC<TriviaCardProps> = ({
         flexDirection: isVertical ? "column" : "row",
         alignItems: "center",
         justifyContent: "center",
-        gap: isVertical ? 20 : 32,
+        gap: isVertical ? 24 : 32,
         width: "100%",
-        maxWidth: isVertical ? 860 : 1300,
-        padding: isVertical ? "16px 32px" : "16px 48px",
-        flex: 1,
+        maxWidth: isVertical ? 920 : 1400,
+        padding: "8px 0",
         zIndex: 20,
+        boxSizing: "border-box",
       }}
     >
       {/* Visual Media Card */}
@@ -39,12 +39,13 @@ export const TriviaCard: React.FC<TriviaCardProps> = ({
           style={{
             position: "relative",
             width: isVertical ? "100%" : "48%",
-            height: isVertical ? 340 : 400,
-            borderRadius: 24,
+            height: isVertical ? 380 : 420,
+            borderRadius: 28,
             overflow: "hidden",
-            border: "3px solid rgba(255, 255, 255, 0.2)",
-            boxShadow: "0 16px 36px rgba(0, 0, 0, 0.5)",
+            border: `3px solid ${VIDEO_THEME.colors.borderHighlight}`,
+            boxShadow: "0 18px 40px rgba(0, 0, 0, 0.6)",
             flexShrink: 0,
+            background: VIDEO_THEME.colors.bgDark,
           }}
         >
           <Img
@@ -63,7 +64,7 @@ export const TriviaCard: React.FC<TriviaCardProps> = ({
         style={{
           display: "flex",
           flexDirection: "column",
-          gap: 14,
+          gap: 16,
           flex: 1,
           width: "100%",
         }}
@@ -93,38 +94,41 @@ export const TriviaCard: React.FC<TriviaCardProps> = ({
                 transform: `scale(${scale})`,
                 display: "flex",
                 alignItems: "center",
-                gap: 16,
-                padding: isVertical ? "14px 18px" : "16px 20px",
-                background: "rgba(30, 41, 59, 0.8)",
-                backdropFilter: "blur(12px)",
-                border: "2px solid rgba(255, 255, 255, 0.15)",
-                borderRadius: 18,
-                boxShadow: "0 8px 20px rgba(0, 0, 0, 0.3)",
+                gap: 20,
+                padding: isVertical ? "18px 22px" : "16px 20px",
+                background: "rgba(15, 23, 42, 0.88)",
+                backdropFilter: "blur(16px)",
+                border: `2px solid ${VIDEO_THEME.colors.borderSubtle}`,
+                borderRadius: 22,
+                boxShadow: "0 12px 28px rgba(0, 0, 0, 0.4)",
               }}
             >
               <div
                 style={{
-                  width: 36,
-                  height: 36,
+                  width: isVertical ? 46 : 38,
+                  height: isVertical ? 46 : 38,
                   borderRadius: "50%",
-                  background: "linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)",
+                  background: VIDEO_THEME.colors.primaryGradient,
                   color: "#ffffff",
                   fontWeight: 900,
-                  fontSize: 16,
+                  fontSize: isVertical ? 22 : 18,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   flexShrink: 0,
+                  boxShadow: "0 4px 14px rgba(99, 102, 241, 0.5)",
+                  border: "2px solid rgba(255,255,255,0.4)",
                 }}
               >
                 {letters[idx] || `${idx + 1}`}
               </div>
               <span
                 style={{
-                  color: "#f8fafc",
-                  fontSize: isVertical ? 20 : 18,
-                  fontWeight: 700,
-                  lineHeight: 1.3,
+                  color: VIDEO_THEME.colors.textPrimary,
+                  fontSize: isVertical ? 30 : 20,
+                  fontWeight: 800,
+                  lineHeight: 1.25,
+                  textShadow: "0 2px 8px rgba(0,0,0,0.7)",
                 }}
               >
                 {clue.text}
@@ -136,3 +140,4 @@ export const TriviaCard: React.FC<TriviaCardProps> = ({
     </div>
   )
 }
+

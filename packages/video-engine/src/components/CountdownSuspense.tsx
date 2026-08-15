@@ -39,6 +39,10 @@ export const CountdownSuspense: React.FC<CountdownSuspenseProps> = ({
   // Progress percentage (1 -> 0)
   const progress = Math.max(0, 1 - relativeFrame / countdownFrames)
 
+  const size = isVertical ? 160 : 130
+  const radius = isVertical ? 66 : 54
+  const strokeWidth = isVertical ? 10 : 8
+
   return (
     <div
       style={{
@@ -46,10 +50,10 @@ export const CountdownSuspense: React.FC<CountdownSuspenseProps> = ({
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        gap: 16,
-        padding: "16px",
+        gap: isVertical ? 16 : 12,
+        padding: "12px",
         zIndex: 30,
-        margin: isVertical ? "16px 0 32px" : "12px 0 24px",
+        margin: isVertical ? "16px 0 8px" : "12px 0 6px",
       }}
     >
       {countdown.tickSfxUrl && <Audio src={countdown.tickSfxUrl} volume={0.8} />}
@@ -57,8 +61,8 @@ export const CountdownSuspense: React.FC<CountdownSuspenseProps> = ({
       <div
         style={{
           position: "relative",
-          width: isVertical ? 140 : 120,
-          height: isVertical ? 140 : 120,
+          width: size,
+          height: size,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -66,36 +70,34 @@ export const CountdownSuspense: React.FC<CountdownSuspenseProps> = ({
       >
         {/* SVG Circular Progress Bar */}
         <svg
-          width={isVertical ? 140 : 120}
-          height={isVertical ? 140 : 120}
+          width={size}
+          height={size}
           style={{ transform: "rotate(-90deg)" }}
         >
           <circle
-            cx={isVertical ? 70 : 60}
-            cy={isVertical ? 70 : 60}
-            r={isVertical ? 58 : 50}
-            fill="rgba(15, 23, 42, 0.85)"
-            stroke="rgba(255, 255, 255, 0.2)"
-            strokeWidth="8"
+            cx={size / 2}
+            cy={size / 2}
+            r={radius}
+            fill="rgba(15, 23, 42, 0.9)"
+            stroke="rgba(255, 255, 255, 0.15)"
+            strokeWidth={strokeWidth}
           />
           <circle
-            cx={isVertical ? 70 : 60}
-            cy={isVertical ? 70 : 60}
-            r={isVertical ? 58 : 50}
+            cx={size / 2}
+            cy={size / 2}
+            r={radius}
             fill="none"
-            stroke="url(#timerGradient)"
-            strokeWidth="8"
-            strokeDasharray={2 * Math.PI * (isVertical ? 58 : 50)}
-            strokeDashoffset={
-              2 * Math.PI * (isVertical ? 58 : 50) * (1 - progress)
-            }
+            stroke="url(#kuizzerCountdownGradient)"
+            strokeWidth={strokeWidth}
+            strokeDasharray={2 * Math.PI * radius}
+            strokeDashoffset={2 * Math.PI * radius * (1 - progress)}
             strokeLinecap="round"
           />
           <defs>
-            <linearGradient id="timerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <linearGradient id="kuizzerCountdownGradient" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#f59e0b" />
-              <stop offset="50%" stopColor="#ef4444" />
-              <stop offset="100%" stopColor="#ec4899" />
+              <stop offset="60%" stopColor="#ef4444" />
+              <stop offset="100%" stopColor="#f43f5e" />
             </linearGradient>
           </defs>
         </svg>
@@ -114,9 +116,9 @@ export const CountdownSuspense: React.FC<CountdownSuspenseProps> = ({
           <span
             style={{
               color: "#ffffff",
-              fontSize: isVertical ? 54 : 46,
+              fontSize: isVertical ? 68 : 52,
               fontWeight: 900,
-              textShadow: "0 0 24px rgba(239, 68, 68, 0.8)",
+              textShadow: "0 0 28px rgba(239, 68, 68, 0.9), 0 4px 12px rgba(0,0,0,0.8)",
               lineHeight: 1,
             }}
           >
@@ -128,11 +130,11 @@ export const CountdownSuspense: React.FC<CountdownSuspenseProps> = ({
       <span
         style={{
           color: "#fbbf24",
-          fontSize: isVertical ? 22 : 18,
-          fontWeight: 800,
+          fontSize: isVertical ? 26 : 20,
+          fontWeight: 900,
           textTransform: "uppercase",
-          letterSpacing: "0.15em",
-          textShadow: "0 2px 10px rgba(0,0,0,0.5)",
+          letterSpacing: "0.14em",
+          textShadow: "0 4px 16px rgba(0,0,0,0.8), 0 0 20px rgba(245, 158, 11, 0.4)",
         }}
       >
         Lock in your answer!
@@ -140,3 +142,4 @@ export const CountdownSuspense: React.FC<CountdownSuspenseProps> = ({
     </div>
   )
 }
+

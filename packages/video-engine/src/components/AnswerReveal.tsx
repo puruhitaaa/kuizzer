@@ -1,6 +1,6 @@
 import React from "react"
 import { Audio, Img, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion"
-import type { AnswerProps } from "../types"
+import { VIDEO_THEME, type AnswerProps } from "../types"
 
 interface AnswerRevealProps {
   answer: AnswerProps
@@ -20,18 +20,24 @@ export const AnswerReveal: React.FC<AnswerRevealProps> = ({
     return null
   }
 
+  // Camera punch-in scale entrance
   const enterScale = spring({
     frame: relativeFrame,
     fps,
-    config: { damping: 10, mass: 0.5, stiffness: 150 },
+    config: { damping: 11, mass: 0.6, stiffness: 140 },
   })
 
   const enterOpacity = interpolate(relativeFrame, [0, 8], [0, 1], {
     extrapolateRight: "clamp",
   })
 
-  // Pulsing glow effect
-  const glow = Math.sin((relativeFrame / fps) * Math.PI * 2) * 8 + 24
+  // Immediate white screen flash burst on reveal frame
+  const flashOpacity = interpolate(relativeFrame, [0, 2, 10], [0.75, 0.9, 0], {
+    extrapolateRight: "clamp",
+  })
+
+  // Pulsing victory glow
+  const glow = Math.sin((relativeFrame / fps) * Math.PI * 2) * 12 + 28
 
   return (
     <div
@@ -46,12 +52,30 @@ export const AnswerReveal: React.FC<AnswerRevealProps> = ({
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        padding: isVertical ? "40px 32px" : "32px 64px",
-        background: "rgba(10, 15, 30, 0.92)",
-        backdropFilter: "blur(20px)",
+        padding: isVertical ? "160px 48px 240px" : "48px 64px",
+        background: "rgba(5, 8, 16, 0.95)",
+        backdropFilter: "blur(24px)",
         zIndex: 50,
+        boxSizing: "border-box",
       }}
     >
+      {/* Dynamic Screen Flash Burst */}
+      {flashOpacity > 0 && (
+        <div
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            width: "100%",
+            height: "100%",
+            background: "#ffffff",
+            opacity: flashOpacity,
+            pointerEvents: "none",
+            zIndex: 60,
+          }}
+        />
+      )}
+
       {/* Sound Effects & Voiceover */}
       {answer.revealSfxUrl && <Audio src={answer.revealSfxUrl} volume={0.9} />}
       {answer.voiceoverUrl && <Audio src={answer.voiceoverUrl} volume={1.0} />}
@@ -64,28 +88,30 @@ export const AnswerReveal: React.FC<AnswerRevealProps> = ({
           flexDirection: "column",
           alignItems: "center",
           textAlign: "center",
-          maxWidth: isVertical ? 900 : 1200,
+          maxWidth: isVertical ? 960 : 1300,
           width: "100%",
-          background: "linear-gradient(180deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%)",
-          border: "3px solid #10b981",
-          borderRadius: 32,
-          padding: isVertical ? "32px 24px" : "28px 48px",
-          boxShadow: `0 0 ${glow}px rgba(16, 185, 129, 0.6), 0 24px 48px rgba(0,0,0,0.7)`,
+          background: "radial-gradient(ellipse at 50% 0%, rgba(16, 185, 129, 0.15) 0%, rgba(15, 23, 42, 0.96) 70%)",
+          border: `3px solid ${VIDEO_THEME.colors.success}`,
+          borderRadius: 36,
+          padding: isVertical ? "36px 28px" : "32px 48px",
+          boxShadow: `0 0 ${glow}px rgba(16, 185, 129, 0.7), 0 28px 56px rgba(0,0,0,0.85)`,
+          boxSizing: "border-box",
         }}
       >
         {/* Banner Tag */}
         <div
           style={{
-            background: "linear-gradient(135deg, #10b981 0%, #059669 100%)",
+            background: VIDEO_THEME.colors.successGradient,
             color: "#ffffff",
-            fontSize: isVertical ? 22 : 18,
+            fontSize: isVertical ? 24 : 18,
             fontWeight: 900,
             textTransform: "uppercase",
-            letterSpacing: "0.1em",
-            padding: isVertical ? "8px 28px" : "6px 20px",
+            letterSpacing: "0.12em",
+            padding: isVertical ? "10px 32px" : "6px 24px",
             borderRadius: 9999,
-            marginBottom: 20,
-            boxShadow: "0 8px 16px rgba(16, 185, 129, 0.4)",
+            marginBottom: isVertical ? 20 : 14,
+            boxShadow: "0 8px 20px rgba(16, 185, 129, 0.5)",
+            border: "2px solid rgba(255,255,255,0.4)",
           }}
         >
           ✨ Correct Answer
@@ -95,11 +121,12 @@ export const AnswerReveal: React.FC<AnswerRevealProps> = ({
         <h2
           style={{
             color: "#ffffff",
-            fontSize: isVertical ? 52 : 44,
+            fontSize: isVertical ? 64 : 48,
             fontWeight: 900,
-            lineHeight: 1.15,
-            margin: "0 0 24px 0",
-            textShadow: "0 4px 20px rgba(0,0,0,0.8)",
+            lineHeight: 1.12,
+            letterSpacing: "-0.02em",
+            margin: isVertical ? "0 0 28px 0" : "0 0 18px 0",
+            textShadow: "0 6px 28px rgba(0,0,0,0.9), 0 0 20px rgba(16, 185, 129, 0.5)",
           }}
         >
           {answer.title}
@@ -120,13 +147,14 @@ export const AnswerReveal: React.FC<AnswerRevealProps> = ({
           <div
             style={{
               position: "relative",
-              width: isVertical ? "100%" : "45%",
-              height: isVertical ? 320 : 340,
-              borderRadius: 24,
+              width: isVertical ? "100%" : "46%",
+              height: isVertical ? 380 : 360,
+              borderRadius: 28,
               overflow: "hidden",
-              border: "2px solid rgba(255, 255, 255, 0.2)",
-              boxShadow: "0 12px 28px rgba(0, 0, 0, 0.6)",
+              border: `3px solid ${VIDEO_THEME.colors.borderHighlight}`,
+              boxShadow: "0 14px 32px rgba(0, 0, 0, 0.7)",
               flexShrink: 0,
+              background: VIDEO_THEME.colors.bgDark,
             }}
           >
             <Img
@@ -147,19 +175,20 @@ export const AnswerReveal: React.FC<AnswerRevealProps> = ({
               justifyContent: "center",
               textAlign: isVertical ? "center" : "left",
               flex: 1,
-              background: "rgba(255, 255, 255, 0.06)",
-              padding: isVertical ? "20px" : "24px 32px",
-              borderRadius: 20,
-              border: "1px solid rgba(255, 255, 255, 0.1)",
+              background: "rgba(255, 255, 255, 0.07)",
+              backdropFilter: "blur(16px)",
+              padding: isVertical ? "24px" : "24px 32px",
+              borderRadius: 24,
+              border: `1px solid ${VIDEO_THEME.colors.borderSubtle}`,
             }}
           >
             <span
               style={{
-                color: "#10b981",
-                fontSize: 16,
-                fontWeight: 800,
+                color: "#34d399",
+                fontSize: isVertical ? 20 : 16,
+                fontWeight: 900,
                 textTransform: "uppercase",
-                letterSpacing: "0.08em",
+                letterSpacing: "0.1em",
                 marginBottom: 8,
               }}
             >
@@ -167,11 +196,12 @@ export const AnswerReveal: React.FC<AnswerRevealProps> = ({
             </span>
             <p
               style={{
-                color: "#e2e8f0",
-                fontSize: isVertical ? 24 : 20,
-                fontWeight: 600,
-                lineHeight: 1.4,
+                color: "#f1f5f9",
+                fontSize: isVertical ? 30 : 20,
+                fontWeight: 700,
+                lineHeight: 1.35,
                 margin: 0,
+                textShadow: "0 2px 8px rgba(0,0,0,0.7)",
               }}
             >
               {answer.explanation}
@@ -182,3 +212,4 @@ export const AnswerReveal: React.FC<AnswerRevealProps> = ({
     </div>
   )
 }
+

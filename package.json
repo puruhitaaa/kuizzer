@@ -7,7 +7,7 @@
   ],
   "type": "module",
   "scripts": {
-    "dev": "nx run-many -t dev",
+    "dev": "concurrently -n web,api -c cyan,yellow \"pnpm run dev:web\" \"pnpm run dev:api\"",
     "dev:web": "nx run-many -t dev --projects=web",
     "dev:api": "python apps/api/main.py",
     "build": "nx run-many -t build",
@@ -28,6 +28,7 @@
     "@biomejs/biome": "2.5.3",
     "@kuizzer/config": "workspace:*",
     "@types/node": "catalog:",
+    "concurrently": "^10.0.5",
     "nx": "^23.1.0",
     "typescript": "catalog:",
     "ultracite": "7.9.4"

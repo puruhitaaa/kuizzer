@@ -172,6 +172,17 @@ pnpm run docker:down
 
 ---
 
-## 📄 License
+## 📄 License & Attributions
 
-This project is private and proprietary. All rights reserved.
+This project is licensed under the **GNU Affero General Public License v3.0 or later** ([AGPL-3.0-or-later](LICENSE)).
+
+### Attribution Requirements
+Kuizzer is free software: you can redistribute it and/or modify it under the terms of the AGPLv3. Under this license:
+- **Preserve Copyright & Notices**: All copyright notices, author attribution (`puruhitaaa <hughdev101@gmail.com>`), and license text must remain intact.
+- **Network Source Disclosure (Section 13)**: If you modify and run Kuizzer over a computer network (e.g. as a web service or SaaS), you must provide users an opportunity to receive the complete corresponding source code of your modified version under the AGPLv3.
+- **Share Alike / Copyleft**: Any derivative work or modifications must also be released under the AGPLv3 license.
+
+See the full [LICENSE](LICENSE) file for complete terms and legal details.
+
+Copyright © 2026 puruhitaaa <hughdev101@gmail.com>
+

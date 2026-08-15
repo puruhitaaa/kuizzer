@@ -46,6 +46,35 @@ function StudioHomeComponent() {
     getSavedVideosAPI().then(setSavedVideos)
   }, [])
 
+  // Global studio keyboard shortcuts (Cmd+E, Cmd+L, Esc)
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const isInput =
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLTextAreaElement ||
+        (e.target as HTMLElement)?.isContentEditable
+
+      if (e.key === "Escape") {
+        setIsExportOpen(false)
+        setIsLibraryOpen(false)
+        return
+      }
+
+      if (isInput) return
+
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "e") {
+        e.preventDefault()
+        setIsExportOpen(true)
+      } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "l") {
+        e.preventDefault()
+        setIsLibraryOpen(true)
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [])
+
   // Handle aspect ratio toggle
   const handleToggleAspectRatio = (ratio: "9:16" | "16:9") => {
     setAspectRatio(ratio)
@@ -244,18 +273,25 @@ function StudioHomeComponent() {
   }
 
   return (
-    <div className="flex flex-col h-screen overflow-hidden bg-background text-foreground">
+    <div className="flex flex-col min-h-screen lg:h-screen lg:overflow-hidden bg-background text-foreground">
       {/* Top Header */}
       <Header
         onOpenExport={() => setIsExportOpen(true)}
         onOpenLibrary={() => setIsLibraryOpen(true)}
         aspectRatio={aspectRatio}
+        onToggleAspectRatio={handleToggleAspectRatio}
+        projectTitle={videoProps.title}
+        isRendering={isRendering}
       />
 
       {/* Main 3-Column Studio Workspace */}
-      <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 min-h-0 overflow-hidden">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 p-3 sm:p-4 min-h-0 overflow-y-auto lg:overflow-hidden outline-none"
+      >
         {/* Left Column: AI Quiz Generator Form (3.5 cols) */}
-        <section className="lg:col-span-3 xl:col-span-3 h-full min-h-0 overflow-hidden">
+        <section className="lg:col-span-3 xl:col-span-3 h-full min-h-0 overflow-visible lg:overflow-hidden">
           <QuizGeneratorForm
             onGenerate={handleGenerate}
             isGenerating={isGenerating}
@@ -265,7 +301,7 @@ function StudioHomeComponent() {
         </section>
 
         {/* Center Column: Live Remotion Player Canvas (5.5 cols) */}
-        <section className="lg:col-span-6 xl:col-span-6 h-full min-h-0 overflow-hidden flex flex-col items-center justify-center bg-muted/10 rounded-2xl border border-border/40">
+        <section className="lg:col-span-6 xl:col-span-6 h-full min-h-0 overflow-visible lg:overflow-hidden flex flex-col items-center justify-center bg-muted/10 rounded-2xl border border-border/40">
           <RemotionPlayerCanvas
             videoProps={videoProps}
             aspectRatio={aspectRatio}
@@ -274,7 +310,7 @@ function StudioHomeComponent() {
         </section>
 
         {/* Right Column: Interactive Round & Clue Editor (3 cols) */}
-        <section className="lg:col-span-3 xl:col-span-3 h-full min-h-0 overflow-hidden">
+        <section className="lg:col-span-3 xl:col-span-3 h-full min-h-0 overflow-visible lg:overflow-hidden">
           <QuizRoundEditor
             videoProps={videoProps}
             onChange={setVideoProps}

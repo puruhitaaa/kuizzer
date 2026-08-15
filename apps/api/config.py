@@ -15,8 +15,9 @@ class Settings(BaseSettings):
     VERSION: str = "1.0.0"
     DEBUG: bool = True
     
-    # API Keys
+    # API Keys & Models
     GEMINI_API_KEY: str = ""
+    GEMINI_MODEL: str = "gemini-1.5-flash"
     GROQ_API_KEY: str = ""
     PEXELS_API_KEY: str = ""
     UNSPLASH_ACCESS_KEY: str = ""

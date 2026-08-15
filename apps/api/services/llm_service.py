@@ -78,8 +78,9 @@ Respond STRICTLY with valid JSON matching this schema:
         if not settings.GEMINI_API_KEY:
             return None
 
-        # Gemini 2.0 Flash / 1.5 Flash via Google AI Studio
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={settings.GEMINI_API_KEY}"
+        # Google Gemini via Google AI Studio
+        model = settings.GEMINI_MODEL or "gemini-1.5-flash"
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={settings.GEMINI_API_KEY}"
         
         prompt = cls._build_prompt(category, topic, round_count)
         payload = {

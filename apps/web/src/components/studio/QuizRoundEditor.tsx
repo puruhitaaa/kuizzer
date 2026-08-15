@@ -6,6 +6,12 @@ import { Input } from "@kuizzer/ui/components/input"
 import { Label } from "@kuizzer/ui/components/label"
 import { Textarea } from "@kuizzer/ui/components/textarea"
 import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@kuizzer/ui/components/tooltip"
+import {
   Edit3,
   CheckCircle2,
   HelpCircle,
@@ -16,12 +22,14 @@ import {
   ArrowUpDown,
   Sparkles,
   AlertTriangle,
+  PanelRightClose,
 } from "lucide-react"
 import type { VideoProps, QuizRoundProps, ClueItemProps, LayoutType } from "@kuizzer/video-engine/types"
 
 interface QuizRoundEditorProps {
   videoProps: VideoProps
   onChange: (updatedProps: VideoProps) => void
+  onCollapse?: () => void
 }
 
 const LAYOUT_OPTIONS: { id: LayoutType; label: string }[] = [
@@ -41,6 +49,7 @@ const QUICK_IMAGE_PRESETS = [
 export const QuizRoundEditor: React.FC<QuizRoundEditorProps> = ({
   videoProps,
   onChange,
+  onCollapse,
 }) => {
   const [activeRoundIndex, setActiveRoundIndex] = useState(0)
 
@@ -246,6 +255,28 @@ export const QuizRoundEditor: React.FC<QuizRoundEditorProps> = ({
             >
               <Trash2 className="size-3.5" />
             </Button>
+          )}
+
+          {onCollapse && (
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    onClick={onCollapse}
+                    aria-label="Collapse Round Customizer sidebar (])"
+                    className="size-7 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors ml-1 cursor-pointer"
+                  >
+                    <PanelRightClose className="size-4" />
+                  </Button>
+                }
+              />
+              <TooltipContent side="left">
+                <span>Collapse sidebar (<kbd className="font-mono text-[10px]">{"]"}</kbd>)</span>
+              </TooltipContent>
+            </Tooltip>
           )}
         </div>
       </div>

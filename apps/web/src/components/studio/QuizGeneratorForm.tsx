@@ -6,6 +6,12 @@ import { Input } from "@kuizzer/ui/components/input"
 import { Label } from "@kuizzer/ui/components/label"
 import { Slider } from "@kuizzer/ui/components/slider"
 import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@kuizzer/ui/components/tooltip"
+import {
   Sparkles,
   Layers,
   Clock,
@@ -24,6 +30,7 @@ import {
   ChevronDown,
   ChevronUp,
   Settings2,
+  PanelLeftClose,
 } from "lucide-react"
 import type { QuizGeneratePayload } from "../../types/api"
 
@@ -32,6 +39,7 @@ interface QuizGeneratorFormProps {
   isGenerating: boolean
   generationStep: string
   aspectRatio: "9:16" | "16:9"
+  onCollapse?: () => void
 }
 
 const CATEGORIES = [
@@ -112,6 +120,7 @@ export const QuizGeneratorForm: React.FC<QuizGeneratorFormProps> = ({
   isGenerating,
   generationStep,
   aspectRatio,
+  onCollapse,
 }) => {
   const [selectedCategory, setSelectedCategory] = useState(CATEGORIES[0].id)
   const [selectedLayout, setSelectedLayout] = useState<
@@ -149,6 +158,28 @@ export const QuizGeneratorForm: React.FC<QuizGeneratorFormProps> = ({
             <p className="text-[11px] text-muted-foreground">Synthesize multi-clue video quizzes</p>
           </div>
         </div>
+
+        {onCollapse && (
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  onClick={onCollapse}
+                  aria-label="Collapse Generator sidebar ([)"
+                  className="size-7 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors cursor-pointer"
+                >
+                  <PanelLeftClose className="size-4" />
+                </Button>
+              }
+            />
+            <TooltipContent side="bottom">
+              <span>Collapse sidebar (<kbd className="font-mono text-[10px]">[</kbd>)</span>
+            </TooltipContent>
+          </Tooltip>
+        )}
       </div>
 
       {/* Scrollable Form Body */}
